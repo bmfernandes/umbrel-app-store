@@ -22,7 +22,7 @@ services:
     # `~/umbrel/app-data/<app_id>/` e NÃO tem o código-fonte/Dockerfile, então `build:`
     # local não é o fluxo natural do Umbrel (build local, pra teste, é
     # `docker build -f umbrel/Dockerfile .` manual).
-    image: 127.0.0.1:8801/dev-audit:v1.7.0@sha256:0b587013db661f274ffa132014788e02d6ec97a05a0c0ac03919f814093ca05f
+    image: 127.0.0.1:8801/dev-audit:v1.7.1@sha256:d37e10d82fcf9c6b42ae1c71fd144467300af0c0468f859e0169f49b8e931694
     # Sobrevive a reboot/crash sem intervenção manual — o agendamento de verdade (próximo
     # horário + jitter) é interno ao próprio processo (app_runner.py), não deste restart
     # policy, que só cobre "o container caiu, suba de novo".
@@ -94,7 +94,7 @@ services:
   # como o `runner` e o `web` do llm-gateway (decisão P3: rede compartilhada). O relatório e o
   # mirror entram somente leitura (V04 A-3); só o `cadastro` é gravável.
   ui:
-    image: 127.0.0.1:8801/dev-audit:v1.7.0@sha256:0b587013db661f274ffa132014788e02d6ec97a05a0c0ac03919f814093ca05f
+    image: 127.0.0.1:8801/dev-audit:v1.7.1@sha256:d37e10d82fcf9c6b42ae1c71fd144467300af0c0468f859e0169f49b8e931694
     entrypoint:
       - python3
       - -m
