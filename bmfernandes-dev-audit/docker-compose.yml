@@ -22,7 +22,7 @@ services:
     # `~/umbrel/app-data/<app_id>/` e NÃO tem o código-fonte/Dockerfile, então `build:`
     # local não é o fluxo natural do Umbrel (build local, pra teste, é
     # `docker build -f umbrel/Dockerfile .` manual).
-    image: 127.0.0.1:8801/dev-audit:v1.7.1@sha256:d37e10d82fcf9c6b42ae1c71fd144467300af0c0468f859e0169f49b8e931694
+    image: 127.0.0.1:8801/dev-audit:v1.7.2@sha256:c1367cdee196622167fe052cf8295836a19a40e0ec7b33b3a7972f9b1a7d7b0d
     # Sobrevive a reboot/crash sem intervenção manual — o agendamento de verdade (próximo
     # horário + jitter) é interno ao próprio processo (app_runner.py), não deste restart
     # policy, que só cobre "o container caiu, suba de novo".
@@ -94,7 +94,7 @@ services:
   # como o `runner` e o `web` do llm-gateway (decisão P3: rede compartilhada). O relatório e o
   # mirror entram somente leitura (V04 A-3); só o `cadastro` é gravável.
   ui:
-    image: 127.0.0.1:8801/dev-audit:v1.7.1@sha256:d37e10d82fcf9c6b42ae1c71fd144467300af0c0468f859e0169f49b8e931694
+    image: 127.0.0.1:8801/dev-audit:v1.7.2@sha256:c1367cdee196622167fe052cf8295836a19a40e0ec7b33b3a7972f9b1a7d7b0d
     entrypoint:
       - python3
       - -m
@@ -159,7 +159,7 @@ services:
   deploy_privs_bootstrap:
     # fixação por digest é especialmente relevante aqui: sem ela, quem publica esta tag
     # determina o conteúdo de /etc/sudoers.d/ do host na próxima subida.
-    image: 127.0.0.1:8801/dev-audit-net-bootstrap-deploy-privs:v1.5.0@sha256:bac5c835839e6d6ebede6b87c5faa375dbc31edb5bd336559421a30249f6a5a6
+    image: 127.0.0.1:8801/dev-audit-net-bootstrap-deploy-privs:v1.7.2@sha256:95e7a03a6dbf209b6c854062c648889a7f4e8337d24b52419eadb0d2dba5cbf9
     cap_drop:
       - ALL
     security_opt:
