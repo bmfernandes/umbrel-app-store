@@ -5,8 +5,8 @@
 #
 # UI (TASK_V04 e TASK_V08): serviço `ui` com o dashboard aberto de indicadores e a área de
 # configurações com senha própria, exposto pelo proxy do Umbrel (bloco `app_proxy` abaixo, sem
-# login do Umbrel). Só o volume `cadastro` é gravável; nenhuma chave de projeto, nenhum acesso a
-# git ou rede.
+# login do Umbrel). Só o volume `cadastro` é gravável. A partir da V08-9 a `ui` faz
+# `git ls-remote` ao cadastrar projetos (teste de acesso SSH antes de gravar).
 #
 # Zero `cap_add` e `cap_drop: ALL` em todos os serviços. O container é o limite do processo:
 # o runner só lê do host o cadastro (somente leitura) e só escreve no relatório e no espelho git.
@@ -22,7 +22,7 @@ services:
     # `~/umbrel/app-data/<app_id>/` e NÃO tem o código-fonte/Dockerfile, então `build:`
     # local não é o fluxo natural do Umbrel (build local, pra teste, é
     # `docker build -f umbrel/Dockerfile .` manual).
-    image: 127.0.0.1:8801/dev-audit:v1.7.3@sha256:e2d5ba1217c21bc3b2010a81ec8be397f1856341ddd8a4a4dd85b3519191acc8
+    image: 127.0.0.1:8801/dev-audit:v1.8.0@sha256:8aec4d5108fde3a288717f5e4b2d9dace01392a45ee25318befa4b3171630416
     # Sobrevive a reboot/crash sem intervenção manual — o agendamento de verdade (próximo
     # horário + jitter) é interno ao próprio processo (app_runner.py), não deste restart
     # policy, que só cobre "o container caiu, suba de novo".
@@ -94,7 +94,7 @@ services:
   # como o `runner` e o `web` do llm-gateway (decisão P3: rede compartilhada). O relatório e o
   # mirror entram somente leitura (V04 A-3); só o `cadastro` é gravável.
   ui:
-    image: 127.0.0.1:8801/dev-audit:v1.7.3@sha256:e2d5ba1217c21bc3b2010a81ec8be397f1856341ddd8a4a4dd85b3519191acc8
+    image: 127.0.0.1:8801/dev-audit:v1.8.0@sha256:8aec4d5108fde3a288717f5e4b2d9dace01392a45ee25318befa4b3171630416
     entrypoint:
       - python3
       - -m
@@ -159,7 +159,7 @@ services:
   deploy_privs_bootstrap:
     # fixação por digest é especialmente relevante aqui: sem ela, quem publica esta tag
     # determina o conteúdo de /etc/sudoers.d/ do host na próxima subida.
-    image: 127.0.0.1:8801/dev-audit-net-bootstrap-deploy-privs:v1.7.3@sha256:3a56ae9f976fe42ed28f52c05dbd7bce3c52852a232ae8489b44119929ecdc86
+    image: 127.0.0.1:8801/dev-audit-net-bootstrap-deploy-privs:v1.8.0@sha256:f67189478d46f08b99bbc79c1ceb39d40f9d070296e5287a146e93f65fff82ef
     cap_drop:
       - ALL
     security_opt:

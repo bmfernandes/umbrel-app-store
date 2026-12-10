@@ -7,7 +7,7 @@ name: DEV Audit
 tagline: Verificação contínua de fidelidade task↔código
 icon: https://raw.githubusercontent.com/bmfernandes/umbrel-app-store/main/bmfernandes-dev-audit/icon.svg
 category: Developer Tools
-version: "1.7.3"
+version: "1.8.0"
 # Porta do serviço `ui` (TASK_V04): a próxima da série 80xx de UI apps da frota (8004 é o
 # llm-gateway), por decisão do usuário. O manifesto do app `fizzy` da loja oficial também declara
 # 8005, mas ele não está instalado neste Umbrel (o llm-gateway já convive assim com a 8004).
